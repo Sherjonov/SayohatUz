@@ -1,0 +1,1936 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SayohatUz - O'zbekiston sayyohlik portali</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc05;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --text: #5f6368;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d47a1 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .logo i {
+            color: var(--accent);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 5px 0;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--accent);
+        }
+        
+        nav a.active {
+            color: var(--accent);
+        }
+        
+        nav a.active::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            font-size: 1rem;
+        }
+        
+        .btn-login {
+            background-color: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+        
+        .btn-login:hover {
+            background-color: white;
+            color: var(--primary);
+        }
+        
+        .btn-register {
+            background-color: var(--accent);
+            color: var(--dark);
+        }
+        
+        .btn-register:hover {
+            background-color: #e6a800;
+            transform: translateY(-2px);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+                        url('https://images.unsplash.com/photo-1511895426328-dc8714191300?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 40px;
+        }
+        
+        .search-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 10px;
+            padding: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .search-input {
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 1rem;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .btn-search {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-search:hover {
+            background-color: #0d47a1;
+        }
+        
+        /* Sections */
+        section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent);
+            border-radius: 2px;
+        }
+        
+        .section-title p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--text);
+        }
+        
+        /* Packages */
+        .packages-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .package-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .package-img {
+            height: 220px;
+            width: 100%;
+            overflow: hidden;
+        }
+        
+        .package-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .package-card:hover .package-img img {
+            transform: scale(1.05);
+        }
+        
+        .package-content {
+            padding: 25px;
+        }
+        
+        .package-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+        
+        .package-location {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .package-location i {
+            margin-right: 8px;
+        }
+        
+        .package-description {
+            margin-bottom: 20px;
+            color: var(--text);
+        }
+        
+        .package-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+        }
+        
+        .package-price {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .package-price span {
+            font-size: 1rem;
+            color: var(--text);
+            font-weight: normal;
+        }
+        
+        .btn-book {
+            background-color: var(--secondary);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-book:hover {
+            background-color: #2e8b57;
+        }
+        
+        /* Features */
+        .features {
+            background-color: var(--light);
+        }
+        
+        .features-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .feature-card {
+            background-color: white;
+            padding: 35px 25px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: rgba(26, 115, 232, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--primary);
+        }
+        
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+        
+        /* Testimonials */
+        .testimonials-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .testimonial-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-right: 20px;
+        }
+        
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .testimonial-info h4 {
+            font-size: 1.3rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .rating {
+            color: var(--accent);
+            font-size: 1rem;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            line-height: 1.7;
+            color: var(--text);
+        }
+        
+        /* Destinations */
+        .destinations-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 25px;
+        }
+        
+        .destination-card {
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+            height: 300px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .destination-img {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .destination-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .destination-card:hover .destination-img img {
+            transform: scale(1.1);
+        }
+        
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 25px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+        }
+        
+        .destination-overlay h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        /* Newsletter */
+        .newsletter {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d47a1 100%);
+            color: white;
+            text-align: center;
+            padding: 70px 0;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 600px;
+            margin: 0 auto;
+            gap: 15px;
+        }
+        
+        .newsletter-form input {
+            flex: 1;
+            padding: 18px 25px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form input:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-newsletter {
+            background-color: var(--accent);
+            color: var(--dark);
+            font-weight: 700;
+            padding: 0 40px;
+            border-radius: 50px;
+            border: none;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-newsletter:hover {
+            background-color: #e6a800;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 70px 0 30px;
+        }
+        
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column {
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .footer-links i {
+            margin-right: 10px;
+            width: 20px;
+            color: var(--accent);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+        
+        .copyright a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+        
+        .copyright a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            padding: 40px;
+            position: relative;
+            animation: modalOpen 0.3s ease-out;
+        }
+        
+        @keyframes modalOpen {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .modal-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .modal-header h2 {
+            color: var(--primary);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            transition: color 0.3s;
+        }
+        
+        .close-modal:hover {
+            color: var(--primary);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 10px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #0d47a1;
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+            color: var(--text);
+        }
+        
+        .form-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(26, 115, 232, 0.3);
+        }
+        
+        .back-to-top:hover {
+            background-color: #0d47a1;
+            transform: translateY(-3px);
+        }
+        
+        /* Statistics section */
+        .statistics {
+            background-color: var(--light);
+            padding: 60px 0;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item {
+            padding: 30px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .stat-text {
+            font-size: 1.2rem;
+            color: var(--text);
+            font-weight: 600;
+        }
+        
+        /* Gallery section */
+        .gallery-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .gallery-item {
+            border-radius: 10px;
+            overflow: hidden;
+            height: 200px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+        
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+        
+        /* Payment methods */
+        .payment-methods {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .payment-method {
+            width: 60px;
+            height: 40px;
+            background-color: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--dark);
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                width: 95%;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .search-box {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .packages-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .footer-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-container {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            nav {
+                display: none;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            nav.active {
+                display: block;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .auth-buttons {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .search-box {
+                grid-template-columns: 1fr;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+            
+            .btn-newsletter {
+                padding: 18px 25px;
+            }
+            
+            .packages-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .testimonials-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .destination-card {
+                height: 250px;
+            }
+            
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .gallery-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .features-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .destinations-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                padding: 30px 20px;
+            }
+            
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+        
+        /* Animation classes */
+        .fade-in {
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        /* Loading spinner */
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(26, 115, 232, 0.2);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 30px auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0d47a1;
+        }
+        
+        /* Print styles */
+        @media print {
+            .back-to-top,
+            .btn-search,
+            .btn-book,
+            .btn-newsletter,
+            .auth-buttons,
+            .social-links,
+            .newsletter-form {
+                display: none !important;
+            }
+            
+            body {
+                font-size: 12pt;
+                color: black;
+                background: white;
+            }
+            
+            .hero {
+                background: none !important;
+                color: black;
+                padding: 20px 0;
+            }
+            
+            .package-card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back to top button -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+    
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeLoginModal">&times;</button>
+            <div class="modal-header">
+                <h2>Hisobingizga kiring</h2>
+                <p>SayohatUz xizmatlaridan to'liq foydalanish uchun tizimga kiring</p>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Elektron pochta</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Parol</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="Parolingizni kiriting" required>
+                </div>
+                <button type="submit" class="btn-submit">Kirish</button>
+                <div class="form-footer">
+                    <p>Hisobingiz yo'qmi? <a href="#" id="showRegister">Ro'yxatdan o'ting</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeRegisterModal">&times;</button>
+            <div class="modal-header">
+                <h2>Yangi hisob yarating</h2>
+                <p>SayohatUz bilan sayohatni boshlang</p>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="registerName">To'liq ism</label>
+                    <input type="text" id="registerName" class="form-control" placeholder="Ism familiyangiz" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerEmail">Elektron pochta</label>
+                    <input type="email" id="registerEmail" class="form-control" placeholder="email@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPhone">Telefon raqam</label>
+                    <input type="tel" id="registerPhone" class="form-control" placeholder="+998 90 123 45 67" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerPassword">Parol</label>
+                    <input type="password" id="registerPassword" class="form-control" placeholder="Kamida 8 ta belgi" required>
+                </div>
+                <div class="form-group">
+                    <label for="registerConfirmPassword">Parolni tasdiqlang</label>
+                    <input type="password" id="registerConfirmPassword" class="form-control" placeholder="Parolni qayta kiriting" required>
+                </div>
+                <button type="submit" class="btn-submit">Ro'yxatdan o'tish</button>
+                <div class="form-footer">
+                    <p>Allaqachon hisobingiz bormi? <a href="#" id="showLogin">Kirish</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeBookingModal">&times;</button>
+            <div class="modal-header">
+                <h2>Tur paketini bron qilish</h2>
+                <p id="bookingPackageTitle"></p>
+            </div>
+            <form id="bookingForm">
+                <div class="form-group">
+                    <label for="bookingName">To'liq ism</label>
+                    <input type="text" id="bookingName" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookingEmail">Elektron pochta</label>
+                    <input type="email" id="bookingEmail" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookingPhone">Telefon raqam</label>
+                    <input type="tel" id="bookingPhone" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookingDate">Sayohat sanasi</label>
+                    <input type="date" id="bookingDate" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookingPersons">Kishilar soni</label>
+                    <select id="bookingPersons" class="form-control" required>
+                        <option value="">Tanlang</option>
+                        <option value="1">1 kishi</option>
+                        <option value="2">2 kishi</option>
+                        <option value="3">3 kishi</option>
+                        <option value="4">4 kishi</option>
+                        <option value="5">5 kishi</option>
+                        <option value="6">6+ kishi</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookingNotes">Qo'shimcha eslatmalar (ixtiyoriy)</label>
+                    <textarea id="bookingNotes" class="form-control" rows="3" placeholder="Maxsus talablaringiz bo'lsa..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">Bron qilishni yakunlash</button>
+            </form>
+        </div>
+    </div>
+
+        <!-- Header -->
+        <header>
+            <div class="container header-container">
+                <div class="logo">
+                    <i class="fas fa-plane-departure"></i>
+                    <span>SayohatUz</span>
+                </div>
+                
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="#" class="active">Bosh sahifa</a></li>
+                        <li><a href="#packages">Tur paketlari</a></li>
+                        <li><a href="#destinations">Yo'nalishlar</a></li>
+                        <li><a href="#features">Xizmatlar</a></li>
+                        <li><a href="#testimonials">Sharhlar</a></li>
+                        <li><a href="#contact">Bog'lanish</a></li>
+                    </ul>
+                </nav>
+                
+                <div class="auth-buttons">
+                    <button class="btn btn-login" id="openLoginModal">Kirish</button>
+                    <button class="btn btn-register" id="openRegisterModal">Ro'yxatdan o'tish</button>
+                </div>
+            </div>
+        </header>
+    
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container">
+                <h1 class="fade-in">O'zbekiston bo'ylab unutilmas sayohat</h1>
+                <p class="fade-in">Qadimiy shaharlar, ajoyib tabiat va mehmondo'st odamlar bilan tanishing. Siz uchun eng yaxshi sayyohlik tajribasini tayyorladik.</p>
+                
+                <div class="search-box slide-in-up">
+                    <input type="text" class="search-input" placeholder="Qayerga boramiz?">
+                    <input type="date" class="search-input">
+                    <input type="date" class="search-input">
+                    <select class="search-input">
+                        <option value="">Kishi soni</option>
+                        <option value="1">1 kishi</option>
+                        <option value="2">2 kishi</option>
+                        <option value="3">3-5 kishi</option>
+                        <option value="4">6+ kishi</option>
+                    </select>
+                    <button class="btn-search">Qidirish</button>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Statistics Section -->
+        <section class="statistics">
+            <div class="container">
+                <div class="stats-container">
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="5000">0</div>
+                        <div class="stat-text">Mamnun mijozlar</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="120">0</div>
+                        <div class="stat-text">Tur paketlari</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="25">0</div>
+                        <div class="stat-text">Yo'nalishlar</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" data-count="98">0</div>
+                        <div class="stat-text">Mijozlar mamnunligi</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Packages Section -->
+        <section id="packages">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Mashhur Tur Paketlari</h2>
+                    <p>O'zbekistonning eng yaxshi sayyohlik yo'nalishlari bo'yicha maxsus tayyorlangan tur paketlarimiz</p>
+                </div>
+                
+                <div class="packages-container">
+                    <div class="package-card slide-in-left">
+                        <div class="package-img">
+                            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Samarqand">
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Samarqand - Tarix Nafasi</h3>
+                            <div class="package-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Samarqand, O'zbekiston
+                            </div>
+                            <p class="package-description">Amir Temur davlatining poytaxti bo'lgan Samarqandning ajoyib me'moriy yodgorliklarini 3 kunlik ekskursiya dasturida kashf eting.</p>
+                            <div class="package-footer">
+                                <div class="package-price">$350 <span>/ kishiga</span></div>
+                                <button class="btn-book" data-package="Samarqand - Tarix Nafasi">Bron qilish</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="package-card fade-in">
+                        <div class="package-img">
+                            <img src="https://images.unsplash.com/photo-1593693399746-69f4d34540f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80" alt="Buxoro">
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Buxoro - Qadimiy Shahar</h3>
+                            <div class="package-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Buxoro, O'zbekiston
+                            </div>
+                            <p class="package-description">O'zbekistonning qadimiy madaniyat markazi bo'lgan Buxoroning 2500 yillik tarixini 4 kunlik sayohatda o'rganing.</p>
+                            <div class="package-footer">
+                                <div class="package-price">$420 <span>/ kishiga</span></div>
+                                <button class="btn-book" data-package="Buxoro - Qadimiy Shahar">Bron qilish</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="package-card slide-in-right">
+                        <div class="package-img">
+                            <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2074&q=80" alt="Xiva">
+                        </div>
+                        <div class="package-content">
+                            <h3 class="package-title">Xiva - Chaqmoqtosh Qal'asi</h3>
+                            <div class="package-location">
+                                <i class="fas fa-map-marker-alt"></i>
+                                Xiva, O'zbekiston
+                            </div>
+                            <p class="package-description">Butun shahri muzey bo'lgan Xivani 2 kunlik sayohatda kashf eting. O'ziga xos me'moriy uslub va qadimiy an'analar.</p>
+                            <div class="package-footer">
+                                <div class="package-price">$290 <span>/ kishiga</span></div>
+                                <button class="btn-book" data-package="Xiva - Chaqmoqtosh Qal'asi">Bron qilish</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Features Section -->
+        <section class="features" id="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Nima Uchun Bizni Tanlashadi?</h2>
+                    <p>SayohatUz mijozlarimiz uchun eng yaxshi xizmat va qulayliklarni taqdim etadi</p>
+                </div>
+                
+                <div class="features-container">
+                    <div class="feature-card slide-in-left">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Xavfsiz Sayohat</h3>
+                        <p>Barcha tur paketlarimiz sug'urta qilinadi va xavfsizlik standartlariga javob beradi.</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <h3>Qulay Narxlar</h3>
+                        <p>Eng raqobatbardosh narxlarni taklif qilamiz. Bo'lib-to'lash imkoniyati mavjud.</p>
+                    </div>
+                    
+                    <div class="feature-card fade-in">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h3>24/7 Qo'llab-quvvatlash</h3>
+                        <p>Har qanday vaqtda yordam kerak bo'lsa, mijozlarimizga qo'llab-quvvatlash xizmati.</p>
+                    </div>
+                    
+                    <div class="feature-card slide-in-right">
+                        <div class="feature-icon">
+                            <i class="fas fa-map-marked-alt"></i>
+                        </div>
+                        <h3>Professional Yo'l-yo'riqlar</h3>
+                        <p>Tajribali va malakali yo'l-yo'riqlar barcha turlarda sizga hamrohlik qiladi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Gallery Section -->
+        <section id="gallery">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Fotogalereya</h2>
+                    <p>O'zbekistonning ajoyib manzaralari va sayyohlik joylarining fotosuratlari</p>
+                </div>
+                
+                <div class="gallery-container">
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Registon">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Xiva">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1593693399746-69f4d34540f1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Buxoro">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1620998476326-21c1f515b6c1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Qoratog'">
+                        <div class="gallery-overlay">
+                            <i class="fas fa-search-plus"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Destinations Section -->
+        <section id="destinations">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Ommabob Yo'nalishlar</h2>
+                    <p>O'zbekistonning eng chiroyli va qiziqarli joylarini kashf eting</p>
+                </div>
+                
+                <div class="destinations-container">
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="https://images.unsplash.com/photo-1597074866923-dc0589150358?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Registon maydoni">
+                        </div>
+                        <div class="destination-overlay">
+                            <h3>Registon</h3>
+                            <p>Samarqand</p>
+                        </div>
+                    </div>
+                    
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="https://images.unsplash.com/photo-1592405381004-0cd5c92c3261?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Chor Minor">
+                        </div>
+                        <div class="destination-overlay">
+                            <h3>Chor Minor</h3>
+                            <p>Buxoro</p>
+                        </div>
+                    </div>
+                    
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="https://images.unsplash.com/photo-1620998476326-21c1f515b6c1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Qoratog'">
+                        </div>
+                        <div class="destination-overlay">
+                            <h3>Qoratog'</h3>
+                            <p>Tabiiy go'zallik</p>
+                        </div>
+                    </div>
+                    
+                    <div class="destination-card">
+                        <div class="destination-img">
+                            <img src="https://images.unsplash.com/photo-1578662990687-5b07a5d0b5c1?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80" alt="Aral dengizi">
+                        </div>
+                        <div class="destination-overlay">
+                            <h3>Aral dengizi</h3>
+                            <p>Tabiat mo'jizasi</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Testimonials Section -->
+        <section id="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Mijozlarimizning Fikrlari</h2>
+                    <p>SayohatUz bilan sayohat qilgan minglab mijozlarimizning ijobiy sharhlari</p>
+                </div>
+                
+                <div class="testimonials-container">
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/32.jpg" alt="Aliya">
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>Aliya Karimova</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"SayohatUz orqali oilam bilan Buxoroga sayohat qildik. Hammasi juda yaxshi tashkil qilingan edi. Yo'l-yo'riqchimiz juda bilimli edi. Keyingi yil yana ular bilan sayohat qilamiz!"</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <img src="https://randomuser.me/api/portraits/men/54.jpg" alt="Javohir">
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>Javohir Siddiqov</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star-half-alt"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Xivaga sayohatimiz ajoyib bo'ldi! SayohatUz barcha tafsilotlarni o'ylab topgan. Mehmondonlik va transport juda qulay edi. Narx ham sifatga nisbatan juda arzon."</p>
+                    </div>
+                    
+                    <div class="testimonial-card">
+                        <div class="testimonial-header">
+                            <div class="testimonial-avatar">
+                                <img src="https://randomuser.me/api/portraits/women/67.jpg" alt="Madina">
+                            </div>
+                            <div class="testimonial-info">
+                                <h4>Madina Yusupova</h4>
+                                <div class="rating">
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                    <i class="fas fa-star"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="testimonial-text">"Do'stlarim bilan Samarqandga 3 kunlik sayohat qildik. SayohatUz veb-sayti orqali bron qilish juda oson edi. Yo'l-yo'riqchilar professional va mehribon edi. Tajribam juda yaxshi edi!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Payment Methods -->
+        <section class="features">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Qulay To'lov Usullari</h2>
+                    <p>SayohatUz bilan tur paketlarini bron qilish va to'lash juda oson</p>
+                </div>
+                
+                <div class="payment-methods">
+                    <div class="payment-method">
+                        <i class="fab fa-cc-visa"></i>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fab fa-cc-mastercard"></i>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <div class="payment-method">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Newsletter -->
+        <section class="newsletter" id="contact">
+            <div class="container">
+                <h2>Yangiliklardan Xabardor Bo'ling</h2>
+                <p>Yangi tur paketlari va maxsus takliflar haqida birinchi bo'lib bilish uchun obuna bo'ling</p>
+                
+                <form class="newsletter-form">
+                    <input type="email" placeholder="Elektron pochtangizni kiriting" required>
+                    <button type="submit" class="btn-newsletter">Obuna bo'lish</button>
+                </form>
+            </div>
+        </section>
+    
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="footer-container">
+                    <div class="footer-column">
+                        <h3>SayohatUz</h3>
+                        <p>O'zbekistonning eng yirik sayyohlik platformasi. Biz bilan butun mamlakat bo'ylab unutilmas sayohatlarni amalga oshiring.</p>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-telegram"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-facebook"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Tez Havolalar</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Bosh sahifa</a></li>
+                            <li><a href="#packages">Tur paketlari</a></li>
+                            <li><a href="#destinations">Yo'nalishlar</a></li>
+                            <li><a href="#features">Xizmatlar</a></li>
+                            <li><a href="#testimonials">Sharhlar</a></li>
+                            <li><a href="#contact">Bog'lanish</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Xizmatlar</h3>
+                        <ul class="footer-links">
+                            <li><a href="#">Guruh sayohatlari</a></li>
+                            <li><a href="#">Individual turlar</a></li>
+                            <li><a href="#">Ekstremal sayohat</a></li>
+                            <li><a href="#">Madaniy ekskursiyalar</a></li>
+                            <li><a href="#">Transport xizmati</a></li>
+                            <li><a href="#">Mehmonxona broni</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h3>Aloqa</h3>
+                        <ul class="footer-links">
+                            <li><i class="fas fa-map-marker-alt"></i> Toshkent sh., Yunusobod t.</li>
+                            <li><i class="fas fa-phone"></i> +998 71 123 45 67</li>
+                            <li><i class="fas fa-envelope"></i> info@sayohatuz.uz</li>
+                            <li><i class="fas fa-clock"></i> Dushanba-Juma: 9:00-18:00</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="copyright">
+                    <p>&copy; 2023 SayohatUz. Barcha huquqlar himoyalangan. | <a href="#">Maxfiylik siyosati</a> | <a href="#">Foydalanish shartlari</a></p>
+                </div>
+            </div>
+        </footer>
+    
+        <!-- JavaScript qismi -->
+        <script>
+            // Mobile menu toggle
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mainNav = document.getElementById('mainNav');
+            
+            mobileMenuBtn.addEventListener('click', () => {
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.innerHTML = mainNav.classList.contains('active') 
+                    ? '<i class="fas fa-times"></i>' 
+                    : '<i class="fas fa-bars"></i>';
+            });
+            
+            // Modal elements
+            const loginModal = document.getElementById('loginModal');
+            const registerModal = document.getElementById('registerModal');
+            const bookingModal = document.getElementById('bookingModal');
+            const openLoginModal = document.getElementById('openLoginModal');
+            const openRegisterModal = document.getElementById('openRegisterModal');
+            const closeLoginModal = document.getElementById('closeLoginModal');
+            const closeRegisterModal = document.getElementById('closeRegisterModal');
+            const closeBookingModal = document.getElementById('closeBookingModal');
+            const showRegister = document.getElementById('showRegister');
+            const showLogin = document.getElementById('showLogin');
+            const bookingPackageTitle = document.getElementById('bookingPackageTitle');
+            
+            // Open login modal
+            openLoginModal.addEventListener('click', () => {
+                loginModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Open register modal
+            openRegisterModal.addEventListener('click', () => {
+                registerModal.style.display = 'flex';
+                document.body.style.overflow = 'hidden';
+            });
+            
+            // Close modals
+            const closeModal = (modal) => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            };
+            
+            closeLoginModal.addEventListener('click', () => closeModal(loginModal));
+            closeRegisterModal.addEventListener('click', () => closeModal(registerModal));
+            closeBookingModal.addEventListener('click', () => closeModal(bookingModal));
+            
+            // Switch between login and register modals
+            showRegister.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(loginModal);
+                registerModal.style.display = 'flex';
+            });
+            
+            showLogin.addEventListener('click', (e) => {
+                e.preventDefault();
+                closeModal(registerModal);
+                loginModal.style.display = 'flex';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === loginModal) closeModal(loginModal);
+                if (e.target === registerModal) closeModal(registerModal);
+                if (e.target === bookingModal) closeModal(bookingModal);
+            });
+            
+            // Booking functionality
+            document.querySelectorAll('.btn-book').forEach(button => {
+                button.addEventListener('click', function() {
+                    const packageName = this.getAttribute('data-package');
+                    bookingPackageTitle.textContent = packageName;
+                    bookingModal.style.display = 'flex';
+                    document.body.style.overflow = 'hidden';
+                });
+            });
+            
+            // Form submissions
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Kirish muvaffaqiyatli! Asl ilovada backend bilan integratsiya qilinadi.');
+                closeModal(loginModal);
+            });
+            
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Ro\'yxatdan o\'tish muvaffaqiyatli! Asl ilovada backend bilan integratsiya qilinadi.');
+                closeModal(registerModal);
+            });
+            
+            document.getElementById('bookingForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                alert('Bron qilish muvaffaqiyatli! Operatorlarimiz tez orada siz bilan bog\'lanadi.');
+                closeModal(bookingModal);
+            });
+            
+            // Newsletter form
+            document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert('Obunangiz qabul qilindi! Rahmat, ' + email);
+                this.reset();
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if(targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Close mobile menu after clicking
+                        if(mainNav.classList.contains('active')) {
+                            mainNav.classList.remove('active');
+                            mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+                        }
+                    }
+                });
+            });
+            
+            // Back to top button
+            const backToTopBtn = document.getElementById('backToTop');
+            
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    backToTopBtn.style.display = 'flex';
+                } else {
+                    backToTopBtn.style.display = 'none';
+                }
+            });
+            
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // Statistics counter animation
+            const statNumbers = document.querySelectorAll('.stat-number');
+            
+            const animateCounter = () => {
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-count'));
+                    const duration = 2000; // 2 seconds
+                    const step = target / (duration / 16); // 60fps
+                    let current = 0;
+                    
+                    const updateCounter = () => {
+                        current += step;
+                        if (current < target) {
+                            stat.textContent = Math.floor(current);
+                            requestAnimationFrame(updateCounter);
+                        } else {
+                            stat.textContent = target;
+                        }
+                    };
+                    
+                    updateCounter();
+                });
+            };
+            
+            // Animate statistics when in viewport
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.5 });
+            
+            observer.observe(document.querySelector('.statistics'));
+            
+            // Search functionality
+            document.querySelector('.btn-search').addEventListener('click', () => {
+                const destination = document.querySelector('.search-input[type="text"]').value;
+                alert('"' + destination + '" yo\'nalishi bo\'yicha qidiruv amalga oshirilmoqda. Asl ilovada backend qidiruv funksiyasi ishlatiladi.');
+            });
+            
+            // Add active class to nav on scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section');
+                const navLinks = document.querySelectorAll('nav a');
+                
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if(pageYOffset >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Gallery image click (for future lightbox implementation)
+            document.querySelectorAll('.gallery-item').forEach(item => {
+                item.addEventListener('click', function() {
+                    alert('Asl ilovada bu rasm kattalashtirilgan ko\'rinishda ochiladi (lightbox efekti).');
+                });
+            });
+            
+            // Initialize date inputs with tomorrow's date
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            
+            const dateInputs = document.querySelectorAll('input[type="date"]');
+            dateInputs[0].valueAsDate = today;
+            dateInputs[1].valueAsDate = tomorrow;
+        </script>
+    </body>
+    </html>
+
+        
